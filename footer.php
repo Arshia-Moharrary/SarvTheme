@@ -12,6 +12,12 @@ if (! defined('ABSPATH')) {
 }
 ?></main><!-- #primary -->
 
+<?php
+
+$phone = get_theme_mod('sarv_phone_number', '021-12345678');
+
+?>
+
 <footer id="colophon" class="site-footer bg-warm-ivory pt-16 pb-12 relative font-peyda overflow-hidden">
 
     <!-- ========================================== -->
@@ -201,7 +207,7 @@ if (! defined('ABSPATH')) {
                                     </svg>
                                 </div>
                                 <h5 class="text-deep-emerald font-bold text-body mb-1">واحد پشتیبانی</h5>
-                                <p class="text-charcoal/60 text-caption font-medium" dir="ltr">0919 396 9731 | 0910 488 2343</p>
+                                <p class="text-charcoal/60 text-caption font-medium" dir="ltr"><?= $phone ?></p>
                             </div>
                         </div>
 
@@ -326,7 +332,7 @@ $wa_phone = str_starts_with($phone_clean, '0') ? '98' . substr($phone_clean, 1) 
   <div class="fc-dock flex items-center gap-0.5 md:gap-1 p-1.5 md:p-1 rounded-full bg-white/90 backdrop-blur-md ring-1 ring-black/5 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.25)]">
 
     <!-- Telegram -->
-    <a href="https://t.me/sarvdental_clinic_bot" target="_blank" rel="noopener noreferrer"
+    <a href="https://telegram.me/Dentalsupport7_bot/" target="_blank" rel="noopener noreferrer"
        aria-label="مشاوره در تلگرام"
        class="group relative flex flex-col items-center justify-center w-12 h-12 md:w-11 md:h-11 rounded-full text-deep-emerald hover:bg-deep-emerald hover:text-warm-ivory active:bg-deep-emerald active:text-warm-ivory active:scale-95 transition-all duration-200">
       <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -337,7 +343,7 @@ $wa_phone = str_starts_with($phone_clean, '0') ? '98' . substr($phone_clean, 1) 
     </a>
 
     <!-- WhatsApp -->
-    <a href="https://wa.me/<?php echo esc_attr($wa_phone); ?>" target="_blank" rel="noopener noreferrer"
+    <a href="https://web.whatsapp.com/send?phone=989104882343&text=" target="_blank" rel="noopener noreferrer"
        aria-label="مشاوره در واتساپ"
        class="group relative flex flex-col items-center justify-center w-12 h-12 md:w-11 md:h-11 rounded-full text-deep-emerald hover:bg-deep-emerald hover:text-warm-ivory active:bg-deep-emerald active:text-warm-ivory active:scale-95 transition-all duration-200">
       <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -364,7 +370,7 @@ $wa_phone = str_starts_with($phone_clean, '0') ? '98' . substr($phone_clean, 1) 
     </a>
 
     <!-- Instagram -->
-    <a href="https://instagram.com/sarvdental" target="_blank" rel="noopener noreferrer"
+    <a href="https://www.instagram.com/sarv.center1/" target="_blank" rel="noopener noreferrer"
        aria-label="اینستاگرام"
        class="group relative flex flex-col items-center justify-center w-12 h-12 md:w-11 md:h-11 rounded-full text-deep-emerald hover:bg-deep-emerald hover:text-warm-ivory active:bg-deep-emerald active:text-warm-ivory active:scale-95 transition-all duration-200">
       <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
