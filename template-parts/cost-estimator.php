@@ -71,7 +71,7 @@ wp_enqueue_script(
                     <svg class="w-4 h-4 mt-0.5 shrink-0 text-champagne-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0-1.1.9-2 2-2s2 .9 2 2v1H12v-1zm-5 1V9a5 5 0 0110 0v3m-12 0h14v8H5v-8z"></path>
                     </svg>
-                    <span>انتخاب‌های شما برای پیگیری مشاوره ذخیره می‌شود و تیم ما از طریق تلگرام از آن مطلع می‌شود. شماره تماس شما فقط پس از تأیید موافقت‌تان ثبت می‌شود.</span>
+                    <span>انتخاب‌های شما برای پیگیری مشاوره ذخیره می‌شود و تیم ما از طریق تلگرام از آن مطلع می‌شود. شماره تماس شما برای پیگیری مشاوره ثبت می‌شود.</span>
                 </p>
             </header>
 
@@ -225,15 +225,6 @@ wp_enqueue_script(
                                             </span>
                                         </div>
                                         <p id="est-phone-msg" class="est-msg" data-phone-msg aria-live="polite"></p>
-                                    </div>
-
-                                    <!-- Explicit consent: the phone number is not transmitted until this is ticked -->
-                                    <div class="mt-5">
-                                        <label class="est-consent">
-                                            <input type="checkbox" name="consent" value="1" data-consent aria-describedby="est-consent-msg">
-                                            <span>با ذخیره اطلاعات من برای پیگیری مشاوره و اطلاع‌رسانی به تیم مشاوره از طریق تلگرام موافقم.</span>
-                                        </label>
-                                        <p id="est-consent-msg" class="est-msg" data-consent-msg aria-live="polite"></p>
                                     </div>
 
                                     <!-- Honeypot: humans never see or fill this -->

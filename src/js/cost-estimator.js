@@ -65,8 +65,6 @@
         leadForm: q('[data-lead-form]'),
         leadSuccess: q('[data-lead-success]'),
         phone: q('[data-phone]'),
-        consent: q('[data-consent]'),
-        consentMsg: q('[data-consent-msg]'),
         phoneMsg: q('[data-phone-msg]'),
         honeypot: q('[data-honeypot]'),
         error: q('[data-error]'),
@@ -230,9 +228,8 @@
     function getSnapshot() {
         var s = { treatment: state.treatment, teeth: sortedTeeth().join(',') };
         if (state.count) s.teeth_count = state.count;
-        // The phone number is personal data: it is only transmitted after explicit consent.
         var p = normalizePhone(el.phone.value);
-        if (isValidPhone(p) && el.consent.checked) { s.phone = p; s.consent = true; }
+        if (isValidPhone(p)) { s.phone = p; }
         return s;
     }
 
@@ -462,10 +459,6 @@
         if (el.phone.value && !isValidPhone(normalizePhone(el.phone.value))) validatePhone();
         else touch(0);
     });
-    el.consent.addEventListener('change', function () {
-        if (el.consent.checked) el.consentMsg.textContent = '';
-        touch(300);                                                        // a valid phone typed earlier can now be sent
-    });
 
     function validatePhone() {
         var d = normalizePhone(el.phone.value);
@@ -500,11 +493,6 @@
         if (!cfg.rest) { showError('سرویس ثبت درخواست در دسترس نیست. لطفاً بعداً تلاش کنید.'); return; }
         if (!state.count) { showError('تعداد دندان‌ها مشخص نیست. لطفاً یک تعداد معتبر انتخاب کنید.'); el.chips[0].focus(); return; }
         if (!validatePhone()) { el.phone.focus(); return; }
-        if (!el.consent.checked) {
-            el.consentMsg.textContent = 'برای ثبت درخواست، لطفاً با ذخیره اطلاعات و اطلاع‌رسانی به تیم مشاوره موافقت کنید.';
-            el.consent.focus();
-            return;
-        }
 
         var phone = normalizePhone(el.phone.value);
         sync.touched = true;
@@ -518,7 +506,7 @@
         }).then(function () { setLoading(false); });
 
         function finalSubmit(already_retried) {
-            var snap = Object.assign(getSnapshot(), { consent: true, phone: phone });
+            var snap = Object.assign(getSnapshot(), { phone: phone });
             var go = sync.lead ? Promise.resolve(sync.lead) : api('leads', snap).then(function (r) {
                 if (r.status !== 201) throw r;
                 sync.lead = { id: r.json.lead_id, token: r.json.token };
@@ -556,8 +544,6 @@
         el.radios.forEach(function (r) { r.checked = r.value === 'composite'; });
         state.treatment = 'composite';
         el.phone.value = '';
-        el.consent.checked = false;
-        el.consentMsg.textContent = '';
         el.phone.parentNode.classList.remove('is-valid');
         setFieldMessage(el.phone, el.phoneMsg, '');
         el.error.hidden = true;
