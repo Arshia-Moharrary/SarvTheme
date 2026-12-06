@@ -20,7 +20,7 @@ get_header();
 get_template_part('template-parts/about/hero');
 get_template_part('template-parts/about/story');
 get_template_part('template-parts/about/values');
-get_template_part('template-parts/about/team');
+// get_template_part('template-parts/about/team');
 get_template_part('template-parts/about/timeline');
 get_template_part('template-parts/about/facility');
 get_template_part('template-parts/about/testimonials');
