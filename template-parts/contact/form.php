@@ -124,26 +124,6 @@ if ($initial_status) {
         </div>
     </div>
 
-    <!-- Email (optional) -->
-    <div>
-        <label for="contact-email" class="block mb-2 text-caption font-peyda font-bold text-deep-emerald">
-            ایمیل
-            <span class="text-charcoal/40 font-normal text-caption" aria-hidden="true">— اختیاری</span>
-        </label>
-        <input
-            id="contact-email"
-            name="email"
-            type="email"
-            inputmode="email"
-            autocomplete="email"
-            dir="ltr"
-            maxlength="120"
-            placeholder="you@example.com"
-            aria-describedby="contact-email-error"
-            class="w-full h-14 px-4 rounded-brand border border-soft-stone/80 bg-warm-ivory text-deep-emerald font-peyda text-body placeholder:text-charcoal/40 outline-none transition-all duration-300 focus:bg-white focus:border-deep-emerald focus:ring-2 focus:ring-deep-emerald/20 aria-[invalid=true]:border-deep-emerald aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-deep-emerald/30 aria-[invalid=true]:bg-white">
-        <p id="contact-email-error" class="contact-field-error min-h-5 mt-1.5 text-caption font-peyda font-bold text-deep-emerald" aria-live="polite"></p>
-    </div>
-
     <!-- Subject -->
     <fieldset>
         <legend class="block mb-3 text-caption font-peyda font-bold text-deep-emerald">

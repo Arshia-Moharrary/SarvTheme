@@ -74,7 +74,7 @@ function sarv_contact_normalize_phone(string $raw): string
 /**
  * @return array<string,string>  keyed by field name → Persian error message.
  */
-function sarv_contact_validate(string $name, string $phone, string $email, string $message, string $subject): array
+function sarv_contact_validate(string $name, string $phone, string $message, string $subject): array
 {
     $errors = [];
 
@@ -93,11 +93,6 @@ function sarv_contact_validate(string $name, string $phone, string $email, strin
         $errors['phone'] = 'شماره موبایل خود را وارد کنید.';
     } elseif (! preg_match('/^09\d{9}$/', $phone)) {
         $errors['phone'] = 'شماره موبایل معتبر نیست. مثال: ۰۹۱۲۱۲۳۴۵۶۷';
-    }
-
-    // Email is OPTIONAL — only validated when provided.
-    if ($email !== '' && ! is_email($email)) {
-        $errors['email'] = 'ایمیل وارد شده معتبر نیست.';
     }
 
     $message = trim($message);
@@ -181,6 +176,66 @@ function sarv_contact_respond(bool $ok, string $code, string $message, array $fi
 }
 
 // -----------------------------------------------------------------------------
+// Telegram notification (best-effort; never fatal, never blocks the visitor)
+// -----------------------------------------------------------------------------
+
+/**
+ * Send a Telegram notification for a stored contact-form submission.
+ * Uses the Sarv Leads plugin's client when available; silently no-ops otherwise.
+ *
+ * @param array{name:string,phone:string,subject_label:string,message:string} $data
+ */
+function sarv_contact_notify_telegram(array $data, int $post_id): bool
+{
+    if (
+        ! class_exists('Sarv_Leads_Telegram')
+        || ! class_exists('Sarv_Leads_Helpers')
+        || ! Sarv_Leads_Helpers::telegram_configured()
+    ) {
+        return false;
+    }
+
+    $e = static function ($v): string {
+        return htmlspecialchars((string) $v, ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    };
+    $fa = static function ($v): string {
+        return strtr((string) $v, [
+            '0' => '۰',
+            '1' => '۱',
+            '2' => '۲',
+            '3' => '۳',
+            '4' => '۴',
+            '5' => '۵',
+            '6' => '۶',
+            '7' => '۷',
+            '8' => '۸',
+            '9' => '۹',
+        ]);
+    };
+
+    $message = $data['message'];
+    if (mb_strlen($message, 'UTF-8') > 1500) {
+        $message = mb_substr($message, 0, 1500, 'UTF-8') . '…';
+    }
+
+    $lines = [
+        '✉️ <b>فرم تماس جدید</b>',
+        '',
+        'نام: '         . $e($data['name']),
+        'شماره تماس: '  . $e($fa($data['phone'])),
+    ];
+    $lines[] = 'موضوع: '       . $e($data['subject_label']);
+    $lines[] = '';
+    $lines[] = '<b>پیام:</b>';
+    $lines[] = $e($message);
+    $lines[] = '';
+    $lines[] = 'شناسه درخواست: #' . $post_id;
+
+    $r = Sarv_Leads_Telegram::send_message(implode("\n", $lines));
+    return ! empty($r['ok']);
+}
+
+// -----------------------------------------------------------------------------
 // Main handler
 // -----------------------------------------------------------------------------
 
@@ -215,14 +270,13 @@ function sarv_contact_handle_submission(): void
     // 4) Sanitize
     $name    = isset($_POST['name'])    ? sanitize_text_field(wp_unslash($_POST['name']))         : '';
     $raw_ph  = isset($_POST['phone'])   ? (string) wp_unslash($_POST['phone'])                     : '';
-    $email   = isset($_POST['email'])   ? sanitize_email(wp_unslash($_POST['email']))              : '';
     $message = isset($_POST['message']) ? sanitize_textarea_field(wp_unslash($_POST['message']))  : '';
     $subject = isset($_POST['subject']) ? sanitize_key(wp_unslash($_POST['subject']))             : 'consultation';
 
     $phone = sarv_contact_normalize_phone($raw_ph);
 
     // 5) Validate
-    $errors = sarv_contact_validate($name, $phone, $email, $message, $subject);
+    $errors = sarv_contact_validate($name, $phone, $message, $subject);
     if (! empty($errors)) {
         $first = array_key_first($errors);
         sarv_contact_respond(false, 'validation', $errors[$first], $errors);
@@ -257,7 +311,6 @@ function sarv_contact_handle_submission(): void
 
     update_post_meta($post_id, '_sarv_name',          $name);
     update_post_meta($post_id, '_sarv_phone',         $phone);
-    update_post_meta($post_id, '_sarv_email',         $email);
     update_post_meta($post_id, '_sarv_subject',       $subject);
     update_post_meta($post_id, '_sarv_subject_label', $subject_label);
     update_post_meta($post_id, '_sarv_message',       $message);
@@ -275,9 +328,6 @@ function sarv_contact_handle_submission(): void
         'نام: '          . $name,
         'شماره موبایل: ' . $phone,
     ];
-    if ($email !== '') {
-        $body_lines[] = 'ایمیل: ' . $email;
-    }
     $body_lines[] = 'موضوع: ' . $subject_label;
     $body_lines[] = '';
     $body_lines[] = 'پیام:';
@@ -289,11 +339,6 @@ function sarv_contact_handle_submission(): void
     $body_lines[] = 'شناسه درخواست: #' . $post_id;
 
     $headers = ['Content-Type: text/plain; charset=UTF-8'];
-
-    // Attach Reply-To only when the user supplied a valid email.
-    if ($email !== '') {
-        $headers[] = 'Reply-To: ' . $email;
-    }
 
     $mail_error = '';
     $capture_error = static function ($wp_error) use (&$mail_error) {
@@ -314,6 +359,25 @@ function sarv_contact_handle_submission(): void
             $ip
         ));
     }
+
+    // 8.5) Telegram notification — deferred to shutdown so the visitor isn't blocked.
+    //      The submission is already stored; a Telegram failure is logged, never fatal.
+    $tg_payload = [
+        'name'          => $name,
+        'phone'         => $phone,
+        'subject_label' => $subject_label,
+        'message'       => $message,
+    ];
+    add_action('shutdown', static function () use ($tg_payload, $post_id) {
+        if (function_exists('fastcgi_finish_request')) {
+            @fastcgi_finish_request();          // response is already with the visitor
+        }
+        $ok = sarv_contact_notify_telegram($tg_payload, (int) $post_id);
+        update_post_meta((int) $post_id, '_sarv_telegram_sent', $ok ? '1' : '0');
+        if (! $ok) {
+            error_log(sprintf('[Sarv Contact] Telegram notification failed for post #%d', (int) $post_id));
+        }
+    }, 99);
 
     // 9) ALWAYS report success — the submission is safely stored regardless of email.
     sarv_contact_respond(

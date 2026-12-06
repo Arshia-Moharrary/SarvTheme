@@ -55,19 +55,10 @@
         return '';
     }
 
-    function validateEmail(v) {
-        var t = String(v).trim();
-        if (!t) return ''; // optional — empty is fine
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)) return 'ایمیل وارد شده معتبر نیست.';
-        if (t.length > 120) return 'ایمیل طولانی‌تر از حد مجاز است.';
-        return '';
-    }
-
     var rules = [
         { name: 'name', validate: validateName },
         { name: 'phone', validate: validatePhone },
         { name: 'message', validate: validateMessage },
-        { name: 'email', validate: validateEmail },
     ];
 
     // ---------- Field wiring ----------
@@ -135,7 +126,6 @@
         var payload = {
             name: form.elements.name.value.trim(),
             phone: cleanPhone(form.elements.phone.value),
-            email: (form.elements.email ? form.elements.email.value.trim() : ''),
             subject: subjectInput ? subjectInput.value : 'consultation',
             message: form.elements.message.value.trim()
         };
@@ -219,7 +209,6 @@
         fd.append('phone', payload.phone);
         fd.append('subject', payload.subject);
         fd.append('message', payload.message);
-        fd.append('email', payload.email);
 
         return fetch(endpoint, {
             method: 'POST',
