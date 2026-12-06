@@ -94,19 +94,21 @@ $sarv_img = get_template_directory_uri() . '/src/images/about/';
                 <dl class="mt-12 grid grid-cols-3 gap-4 sm:gap-6 max-w-lg reveal-fade delay-400">
                     <div>
                         <dt class="text-h3 font-black text-deep-emerald font-peyda leading-none">
-                            ۱۵<span class="text-champagne-gold">+</span>
+                            ۲۸۰<span class="text-champagne-gold">+</span>
                         </dt>
-                        <dd class="mt-2 text-caption font-peyda text-charcoal/60 leading-tight">سال تجربه<br>تخصصی</dd>
+                        <dd class="mt-2 text-caption font-peyda text-charcoal/60 leading-tight">پزشک فعال</dd>
                     </div>
                     <div class="border-s border-soft-stone/60 ps-4 sm:ps-6">
                         <dt class="text-h3 font-black text-deep-emerald font-peyda leading-none">
-                            ۲۰,۰۰۰<span class="text-champagne-gold">+</span>
+                            <span class="text-champagne-gold">%</span>۹۹
                         </dt>
-                        <dd class="mt-2 text-caption font-peyda text-charcoal/60 leading-tight">بیمار<br>رضایتمند</dd>
+                        <dd class="mt-2 text-caption font-peyda text-charcoal/60 leading-tight">رضایت کاربران</dd>
                     </div>
                     <div class="border-s border-soft-stone/60 ps-4 sm:ps-6">
-                        <dt class="text-h3 font-black text-deep-emerald font-peyda leading-none">۱۲</dt>
-                        <dd class="mt-2 text-caption font-peyda text-charcoal/60 leading-tight">متخصص<br>برجسته</dd>
+                        <dt class="text-h3 font-black text-deep-emerald font-peyda leading-none">
+                            ۱۰۰,۰۰۰<span class="text-champagne-gold">+</span>
+                        </dt>
+                        <dd class="mt-2 text-caption font-peyda text-charcoal/60 leading-tight">نوبت<br>رزرو شده</dd>
                     </div>
                 </dl>
             </div>
