@@ -167,7 +167,7 @@ $phone = get_theme_mod('sarv_phone_number', '021-12345678');
                     <div class="bg-white rounded-[2rem] p-6 md:p-8 shadow-2xl relative w-full max-w-md mx-auto lg:mx-0 lg:ms-auto">
 
                         <!-- آیتم: پشتیبانی -->
-                        <div class="flex items-center justify-between border-b border-soft-stone/60 pb-5 mb-5">
+                        <div class="flex items-center justify-between pb-5 mb-5">
                             <div class="flex flex-col items-center text-center w-full">
                                 <div class="w-10 h-10 rounded-full bg-warm-ivory flex items-center justify-center text-champagne-gold mb-2">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -176,33 +176,6 @@ $phone = get_theme_mod('sarv_phone_number', '021-12345678');
                                 </div>
                                 <h5 class="text-deep-emerald font-bold text-body mb-1">واحد پشتیبانی</h5>
                                 <p class="text-charcoal/60 text-caption font-medium" dir="ltr"><?= $phone ?></p>
-                            </div>
-                        </div>
-
-                        <!-- آیتم: آدرس -->
-                        <div class="flex items-center justify-between border-b border-soft-stone/60 pb-5 mb-5">
-                            <div class="flex flex-col items-center text-center w-full">
-                                <div class="w-10 h-10 rounded-full bg-warm-ivory flex items-center justify-center text-champagne-gold mb-2">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                    </svg>
-                                </div>
-                                <h5 class="text-deep-emerald font-bold text-body mb-1">آدرس شعب</h5>
-                                <p class="text-charcoal/60 text-caption font-medium">تهران - خیابان سعادت آباد - کوچه ۵ - پلاک ۱۲</p>
-                            </div>
-                        </div>
-
-                        <!-- آیتم: ایمیل -->
-                        <div class="flex items-center justify-between pb-6">
-                            <div class="flex flex-col items-center text-center w-full">
-                                <div class="w-10 h-10 rounded-full bg-warm-ivory flex items-center justify-center text-champagne-gold mb-2">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                    </svg>
-                                </div>
-                                <h5 class="text-deep-emerald font-bold text-body mb-1">ایمیل پشتیبانی</h5>
-                                <p class="text-charcoal/60 text-caption font-medium" dir="ltr">sarvdental@clinic.com</p>
                             </div>
                         </div>
 
