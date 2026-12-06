@@ -56,9 +56,8 @@ $map_directions_url = 'https://www.google.com/maps/dir/?api=1&destination=' . $m
         </header>
 
         <!-- Featured branch + map -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-10 lg:mb-12">
+        <!-- <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-10 lg:mb-12">
 
-            <!-- Main branch card -->
             <div class="lg:col-span-5 order-2 lg:order-1 reveal-up">
                 <div class="bg-white rounded-brand-lg border border-soft-stone/60 p-7 lg:p-8 shadow-sm h-full flex flex-col">
 
@@ -104,7 +103,6 @@ $map_directions_url = 'https://www.google.com/maps/dir/?api=1&destination=' . $m
                 </div>
             </div>
 
-            <!-- Map -->
             <div class="lg:col-span-7 order-1 lg:order-2 reveal-up delay-100">
                 <div class="relative rounded-brand-lg overflow-hidden shadow-2xl ring-1 ring-deep-emerald/10 bg-forest-noir aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[420px]">
 
@@ -116,7 +114,6 @@ $map_directions_url = 'https://www.google.com/maps/dir/?api=1&destination=' . $m
                         referrerpolicy="no-referrer-when-downgrade"
                         allowfullscreen></iframe>
 
-                    <!-- Corner badge -->
                     <div class="absolute top-4 start-4 bg-white/95 backdrop-blur-sm rounded-brand px-3 py-2 shadow-lg pointer-events-none">
                         <p class="text-caption font-peyda font-bold text-deep-emerald flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full bg-champagne-gold"></span>
@@ -125,13 +122,13 @@ $map_directions_url = 'https://www.google.com/maps/dir/?api=1&destination=' . $m
                     </div>
                 </div>
             </div>
-        </div>
+        </div> -->
 
         <!-- Other branches -->
         <div class="reveal-up">
 
             <div class="flex items-baseline justify-between gap-4 mb-6">
-                <h3 class="text-h4 font-peyda font-black text-deep-emerald">سایر شعبه‌های تهران</h3>
+                <h3 class="text-h4 font-peyda font-black text-deep-emerald">شعبه‌های تهران</h3>
                 <span class="text-caption font-peyda text-charcoal/60">
                     <?php echo esc_html(strtr((string) count($tehran_branches), ['0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹'])); ?>
                     شعبه
